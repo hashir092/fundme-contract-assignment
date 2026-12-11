@@ -21,7 +21,7 @@ contract FundMe {
 
         require(address(this).balance > 0, "No funds");
 
-        (bool success, ) = payable(owner).call{value: address(this).balance}("");
+        (bool success,) = payable(owner).call{value: address(this).balance}("");
 
         require(success, "Transfer failed");
     }
